@@ -1,0 +1,94 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "effectSize": 0.7875344921976551,
+      "lowerCi": 0.5288377610323065,
+      "n": 100,
+      "p": 1.1424100489757593e-13,
+      "r": 0.6570100637123542,
+      "seEffectSize": 0.1015346165133619,
+      "test": "Pearson's r",
+      "upperCi": 0.7558825376642987,
+      "vsmpr": 108058876213.75038
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The alternative hypothesis is that the population correlation is not equal to 0."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke maximum p-ratio: Based on a two-sided p-value, the maximum possible odds in favor of H₁ over H₀ equals 1/(-e p log(p)) for p ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "n",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "r",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCi",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCi",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effectSize",
+        "title": "Fisher's z",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "seEffectSize",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vsmpr",
+        "title": "VS-MPR",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "One Correlation Test"
+}

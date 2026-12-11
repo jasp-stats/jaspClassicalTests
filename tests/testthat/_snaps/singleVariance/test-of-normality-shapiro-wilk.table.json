@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "W": 0.9612354390936366,
+      "pValue": 0.004930162710415283,
+      "varName": "contNormal"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Significant results suggest a deviation from normality."
+    }
+  ],
+  "name": "assumptionChecks_normalityTest",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "varName",
+        "title": "Residuals",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "W",
+        "title": "W",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pValue",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test of Normality (Shapiro-Wilk)"
+}

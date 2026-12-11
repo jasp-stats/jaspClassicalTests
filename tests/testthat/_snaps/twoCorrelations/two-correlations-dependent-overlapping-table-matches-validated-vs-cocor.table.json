@@ -1,0 +1,91 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": 0.16103192791031914,
+      "lowerCi": -0.03654199812317018,
+      "n": 100,
+      "p": "",
+      "term": "Correlation (contNormal, contcor1)",
+      "upperCi": 0.3464906878325826,
+      "z": ""
+    },
+    {
+      "est": 0.03193981989635662,
+      "lowerCi": -0.16551667647120452,
+      "n": 100,
+      "p": "",
+      "term": "Correlation (contNormal, contcor2)",
+      "upperCi": 0.2269342520900141,
+      "z": ""
+    },
+    {
+      "est": 0.12909210801396254,
+      "lowerCi": -0.033837964852584945,
+      "n": "",
+      "p": 0.12216085307248468,
+      "term": "Difference",
+      "upperCi": 0.28837378676148573,
+      "z": 1.5457669852467517
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Steiger's (1980) z-test and Zou's (2007) confidence interval for the difference between two overlapping correlations."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "term",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "n",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "r",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCi",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCi",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Comparison of Two Correlations"
+}

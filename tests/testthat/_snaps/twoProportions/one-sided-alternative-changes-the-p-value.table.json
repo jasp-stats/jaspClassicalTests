@@ -1,0 +1,64 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df": 1,
+      "p": 0.11205697700442811,
+      "statistic": 1.477832512315271,
+      "test": "χ²",
+      "vovkSellke": 1.49992965150479
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group 1 = f; Group 2 = m."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value, the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "mainTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "statistic",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "vovkSellke",
+        "title": "VS-MPR*",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test of Two Proportions"
+}

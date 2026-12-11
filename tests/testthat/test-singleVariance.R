@@ -14,16 +14,13 @@ results <- runAnalysis("singleVariance", "test.csv", options)
 
 
 test_that("Test of Normality (Shapiro-Wilk) table results match", {
-  table <- results[["results"]][["assumptionChecks"]][["collection"]][["assumptionChecks_normalityTest"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.961235439093636, 0.00493016271041485, "contNormal"))
+  table <- results[["results"]][["assumptionChecks"]][["collection"]][["assumptionChecks_normalityTest"]]
+  jaspTools::expect_snapshot_table(table, "test-of-normality-shapiro-wilk")
 })
 
 test_that("Single Variance Test table two-sided alternative results match", {
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(110.903697444404, 0.863588070980427, 1.51175115136297, 99, 0.340830736665525,
-                                      1.05841360919316, 1.1202393681253, "contNormal"))
+  table <- results[["results"]][["outputTable"]]
+  jaspTools::expect_snapshot_table(table, "single-variance-test-table-two-sided-alternative")
 })
 
 
@@ -41,10 +38,8 @@ test_that("Single Variance Test table greater alternative results match", {
   options$dependent.types <- "scale"
   set.seed(1)
   results <- runAnalysis("singleVariance", "test.csv", options)
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(110.903697444404, 0.826225423524836, "<unicode>", 99, 0.194565918369151,
-                                      1.1202393681253, "contNormal"))
+  table <- results[["results"]][["outputTable"]]
+  jaspTools::expect_snapshot_table(table, "single-variance-test-table-greater-alternative")
 })
 
 ########## alternative = less ##########
@@ -60,10 +55,8 @@ test_that("Single Variance Test table less alternative results match", {
   options$dependent.types <- "scale"
   set.seed(1)
   results <- runAnalysis("singleVariance", "test.csv", options)
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(110.903697444404, 0, 1.57010584089427, 99, 0.805434081630849,
-                                      1.1202393681253, "contNormal"))
+  table <- results[["results"]][["outputTable"]]
+  jaspTools::expect_snapshot_table(table, "single-variance-test-table-less-alternative")
 })
 
 
@@ -107,10 +100,9 @@ test_that("Single Variance Test summarized input matches VarTest", {
   results <- runAnalysis("singleVariance", data.frame(dummy = rnorm(3)), options)
 
   # chi-square, CI and p-value must equal DescTools::VarTest on a sample with the same (n, variance)
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(121.8, 2.66390881072003, 7.59016986477236, 29,
-                                      2.53322734049164e-13, 2.04939015319192, 4.2, ""))
+  snapshotTableNode <- results[["results"]][["outputTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "single-variance-test-summarized-input-matches-var-test")
 })
 
 

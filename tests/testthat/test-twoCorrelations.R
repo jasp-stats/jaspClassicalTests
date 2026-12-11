@@ -10,13 +10,8 @@ set.seed(1)
 results <- runAnalysis("twoCorrelations", "debug.csv", options)
 
 test_that("Two Correlations independent table matches (validated vs cocor)", {
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.655439006126101, 0.461239866741707, 50, "", "Correlation (contcor1, contcor2): Group f",
-         0.789711750760164, "", 0.661989783974437, 0.470301369433625, 50, "",
-         "Correlation (contcor1, contcor2): Group m", 0.794027363620302, "",
-         -0.00655077784833602, -0.241385247584739, "", 0.955263634734093,
-         "Difference", 0.227486864894737, -0.0560981286245177))
+  table <- results[["results"]][["outputTable"]]
+  jaspTools::expect_snapshot_table(table, "two-correlations-independent-table-matches-validated-vs-cocor")
 })
 
 ########## Dependent, overlapping: Steiger (1980) z + Zou (2007) CI ##########
@@ -31,13 +26,8 @@ test_that("Two Correlations dependent overlapping table matches (validated vs co
   options$scatterPlot     <- FALSE
   set.seed(1)
   results <- runAnalysis("twoCorrelations", "debug.csv", options)
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.161031927910319, -0.03654199812317, 100, "", "Correlation (contNormal, contcor1)",
-         0.346490687832583, "", 0.0319398198963566, -0.165516676471205, 100, "",
-         "Correlation (contNormal, contcor2)", 0.226934252090014, "",
-         0.129092108013963, -0.0338379648525847, "", 0.122160853072484,
-         "Difference", 0.288373786761486, 1.54576698524675))
+  table <- results[["results"]][["outputTable"]]
+  jaspTools::expect_snapshot_table(table, "two-correlations-dependent-overlapping-table-matches-validated-vs-cocor")
 })
 
 ########## Dependent, non-overlapping: Steiger (1980) z + Zou (2007) CI ##########
@@ -53,13 +43,8 @@ test_that("Two Correlations dependent non-overlapping table matches (validated v
   options$scatterPlot         <- FALSE
   set.seed(1)
   results <- runAnalysis("twoCorrelations", "debug.csv", options)
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.657010063712354, 0.528837761032307, 100, "", "Correlation (contcor1, contcor2)",
-         0.755882537664299, "", -0.0592003859505643, -0.252680329590477, 100, "",
-         "Correlation (contNormal, contGamma)", 0.138832075039338, "",
-         0.716210449662918, 0.480659021004084, "", 4.58226636245786e-09,
-         "Difference", 0.933211086268993, 5.86167303369431))
+  table <- results[["results"]][["outputTable"]]
+  jaspTools::expect_snapshot_table(table, "two-correlations-dependent-non-overlapping-table-matches-validated-vs-cocor")
 })
 
 ########## error: grouping variable must have exactly 2 levels ##########

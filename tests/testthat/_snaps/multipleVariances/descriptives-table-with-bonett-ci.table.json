@@ -1,0 +1,89 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "group": "f",
+      "lower": 0.4671388990975878,
+      "mean": -0.42131343004,
+      "n": 50,
+      "sd": 0.9283590256419921,
+      "upper": 1.7224680831513475,
+      "var": "contNormal",
+      "varEst": 0.861850480490949
+    },
+    {
+      "group": "m",
+      "lower": 0.8283934595081672,
+      "mean": 0.043816254959999995,
+      "n": 50,
+      "sd": 1.1362701542061422,
+      "upper": 2.1798323652514284,
+      "var": "contNormal",
+      "varEst": 1.29110986333965
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence intervals are based on Bonett's method."
+    }
+  ],
+  "name": "descriptivesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "N",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "SD",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "varEst",
+        "title": "Variance",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% Confidence Interval<br>Variance",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% Confidence Interval<br>Variance",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}

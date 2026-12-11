@@ -1,0 +1,65 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "estimate": 0.12,
+      "lower": -0.07203646705421235,
+      "measure": "Difference (p₁ − p₂)",
+      "upper": 0.31203646705421234
+    },
+    {
+      "estimate": 1.641025641025641,
+      "lower": 0.7367759766470928,
+      "measure": "Odds ratio",
+      "upper": 3.6550664514859923
+    },
+    {
+      "estimate": 1.6327964326938054,
+      "lower": 0.684395785290671,
+      "measure": "Odds ratio (Fisher's exact)",
+      "upper": 3.9534297090743133
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group 1 = f; Group 2 = m."
+    }
+  ],
+  "name": "effectSizeTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "measure",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Effect Sizes"
+}

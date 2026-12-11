@@ -1,0 +1,105 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ciLower": -0.31925478268957197,
+      "ciUpper": 1.7748930437100063,
+      "effect": 0.7,
+      "method": "Exact",
+      "pValue": 0.2100396156311037,
+      "rate1": 1.5,
+      "rate2": 0.8,
+      "statistic": ""
+    },
+    {
+      "ciLower": -0.31925478268957197,
+      "ciUpper": 1.7748930437100063,
+      "effect": 0.7,
+      "method": "Normal approximation",
+      "pValue": 0.1443997922130714,
+      "rate1": 1.5,
+      "rate2": 0.8,
+      "statistic": 1.4596008983995234
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence interval for the difference based on the MOVER method combining exact single-rate Poisson intervals (Zou & Donner, 2008)."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group 1 = Group 1; Group 2 = Group 2."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "H₁: Rate₁ − Rate₂ ≠ 0."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rate1",
+        "title": "Rate₁",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rate2",
+        "title": "Rate₂",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effect",
+        "title": "Difference",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "statistic",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pValue",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciLower",
+        "overTitle": "95% CI on Difference",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciUpper",
+        "overTitle": "95% CI on Difference",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Two-Sample Poisson Rate Test"
+}

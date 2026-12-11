@@ -1,0 +1,62 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "pearson_estimate": 0.6570100637123542,
+      "pearson_lower.ci": 0.5288377610323065,
+      "pearson_p.value": 1.1424100489757593e-13,
+      "pearson_upper.ci": 0.7558825376642987,
+      "separator": "-",
+      "variable1": "contcor1",
+      "variable2": "contcor2"
+    }
+  ],
+  "footnotes": [],
+  "name": "mainTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "separator",
+        "title": "",
+        "type": "separator"
+      },
+      {
+        "name": "variable2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pearson_estimate",
+        "title": "Pearson's r",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pearson_p.value",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pearson_lower.ci",
+        "title": "Lower 95% CI",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "pearson_upper.ci",
+        "title": "Upper 95% CI",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Pearson's Correlations"
+}

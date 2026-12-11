@@ -10,11 +10,8 @@ set.seed(1)
 results <- runAnalysis("oneCorrelation", "debug.csv", options)
 
 test_that("One Correlation Pearson table results match", {
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.787534492197655, 0.528837761032306, 100, 1.14241004897578e-13,
-         0.657010063712354, 0.101534616513362, "Pearson's r", 0.755882537664299,
-         108058876213.748))
+  table <- results[["results"]][["outputTable"]]
+  jaspTools::expect_snapshot_table(table, "one-correlation-pearson")
 })
 
 ########## Test value != 0 uses Fisher's z, one-sided (greater) ##########
@@ -27,9 +24,8 @@ test_that("One Correlation test-value (0.3, greater) results match", {
   options$scatterPlot    <- FALSE
   set.seed(1)
   results <- runAnalysis("oneCorrelation", "debug.csv", options)
-  table <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(100, 1.25140506434075e-06, 0.657010063712354, "Pearson's r"))
+  table <- results[["results"]][["outputTable"]]
+  jaspTools::expect_snapshot_table(table, "one-correlation-test-value-0-3-greater")
 })
 
 ########## error tests ##########
@@ -122,14 +118,9 @@ test_that("Fisher-z CI is identical to jaspRegression's implementation", {
 
 test_that("One Correlation bootstrap CI table results match", {
   results <- runAnalysis("oneCorrelation", "debug.csv", .oneCorrelationBootstrapOptions())
-  table   <- results[["results"]][["outputTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.537588272233705, 100, 1.14241004897578e-13, 0.657010063712354,
-         "Pearson's r", 0.766049491426162,
-         0.574649011938366, 100, 0, 0.692277227722772,
-         "Spearman's rho", 0.790516171264867,
-         0.406665176564039, 100, 1.21156930153634e-13, 0.503030303030303,
-         "Kendall's tau B", 0.598017448646125))
+  snapshotTableNode <- results[["results"]][["outputTable"]]
+  table   <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "one-correlation-bootstrap-ci")
 })
 
 test_that("Bootstrap CIs are reproducible per seed and differ across seeds", {

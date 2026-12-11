@@ -11,8 +11,6 @@ set.seed(1)
 results <- suppressWarnings(runAnalysis("multipleCorrelations", "debug.csv", options))
 
 test_that("Multiple Correlations main table matches", {
-  table <- results[["results"]][["mainTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0.657010063712354, 0.528837761032306, 1.14241004897578e-13,
-         0.755882537664299, "-", "contcor1", "contcor2"))
+  table <- results[["results"]][["mainTable"]]
+  jaspTools::expect_snapshot_table(table, "multiple-correlations-main")
 })

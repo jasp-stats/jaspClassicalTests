@@ -1,0 +1,89 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lowerCi": 0.537588272233705,
+      "n": 100,
+      "p": 1.1424100489757593e-13,
+      "r": 0.6570100637123542,
+      "test": "Pearson's r",
+      "upperCi": 0.7660494914261622
+    },
+    {
+      "lowerCi": 0.5746490119383656,
+      "n": 100,
+      "p": 0,
+      "r": 0.6922772277227722,
+      "test": "Spearman's rho",
+      "upperCi": 0.7905161712648665
+    },
+    {
+      "lowerCi": 0.40666517656403905,
+      "n": 100,
+      "p": 1.2115693015363395e-13,
+      "r": 0.503030303030303,
+      "test": "Kendall's tau B",
+      "upperCi": 0.5980174486461252
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence intervals are percentile bootstrap intervals based on 500 replicates."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The alternative hypothesis is that the population correlation is not equal to 0."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "n",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "r",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCi",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCi",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "One Correlation Test"
+}

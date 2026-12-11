@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "events": 12,
+      "method": "Exact",
+      "pValue": 0.3032238536968935,
+      "rate": 1.2,
+      "time": 10
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Alternative hypothesis: Rate > 1."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string"
+      },
+      {
+        "name": "events",
+        "title": "Occurrences",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "time",
+        "title": "Interval",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rate",
+        "title": "Rate",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pValue",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "One-Sample Poisson Rate Test"
+}
