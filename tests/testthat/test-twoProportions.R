@@ -171,10 +171,10 @@ test_that("A partially filled row is dropped and reported in the singular", {
   expect_true(any(grepl("1 row with missing values was removed", notes)))
 })
 
-test_that("An all-empty frame does not abort", {
-  naData <- data.frame(grp  = factor(c(NA, NA), levels = c("A", "B")),
-                       succ = c(NA_real_, NA_real_),
-                       n    = c(NA_real_, NA_real_))
+test_that("No complete rows after dropping missing counts does not abort", {
+  naData <- data.frame(grp  = factor(c("A", "B")),
+                       succ = c(NA_real_, 1),
+                       n    = c(3, NA_real_))
   options <- .tpOptions()
   options$factor     <- "grp"
   options$successes  <- "succ"

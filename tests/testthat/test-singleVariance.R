@@ -72,16 +72,14 @@ test_that("Single Variance throws error", {
   # zero variance
   dat2 <- data.frame(a = rep(1, 5))
   set.seed(1)
-  results <- runAnalysis("singleVariance", dat2, options)
-  expect_identical(results[["status"]], "validationError", label = "Zero var check dependent")
+  expect_error(runAnalysis("singleVariance", dat2, options),
+               "dependent: Minimum number of numeric values is 2")
 
   dat3 <- data.frame(a = c(1, NA), b = rnorm(2))
   options$alternative <- "two.sided"
   options$dependent <- c("a", "b")
-  results <- runAnalysis("singleVariance", dat3, options)
-  expect_identical(sum(grepl("too few observations", results[["results"]][["outputTable"]][["footnotes"]])),
-                   1L,
-                   label = "Not enough observations after na.omit")
+  expect_error(runAnalysis("singleVariance", dat3, options),
+               "Variable a has only 1 different numeric values")
 })
 
 

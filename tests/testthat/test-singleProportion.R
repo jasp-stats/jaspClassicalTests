@@ -49,7 +49,6 @@ test_that("A counts variable without any observed value aborts", {
   naData <- data.frame(outcome = factor(c("success", "failure")), n = c(NA_real_, NA_real_))
   options <- .spOptions()
   options$counts <- "n"
-  results <- jaspTools::runAnalysis("singleProportion", naData, options)
-
-  expect_equal(results[["status"]], "validationError")
+  expect_error(jaspTools::runAnalysis("singleProportion", naData, options),
+               "counts: Minimum number of numeric values is 1")
 })

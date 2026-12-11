@@ -56,8 +56,8 @@ test_that("Two Correlations errors when grouping factor has != 2 levels", {
   options$groupingVariable     <- "facFive"
   options$scatterPlot          <- FALSE
   set.seed(1)
-  results <- runAnalysis("twoCorrelations", "debug.csv", options)
-  expect_identical(results[["status"]], "validationError")
+  expect_error(runAnalysis("twoCorrelations", "debug.csv", options),
+               "groupingVariable: Maximum number of levels is 2")
 })
 
 ########## scatter plots (on by default), one per sample layout ##########
