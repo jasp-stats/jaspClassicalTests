@@ -223,6 +223,16 @@ test_that("Summarized input (2 groups): F-test, Bartlett, descriptives and ratio
   jaspTools::expect_snapshot_table(results[["results"]][["varianceRatioTable"]], "summarized-input-2-groups-f-test-bartlett-descriptives-and-ratio-variance-ratio")
 })
 
+test_that("Summarized group data preserves custom labels and sample variances", {
+  options <- list(inputType = "summarized",
+                  summarizedGroups = list(list(groupName = "A", variance = 4.2, n = 30),
+                                          list(groupName = "B", variance = 6.1, n = 28)))
+  groupData <- jaspClassicalTests:::.getGroupDataMV(NULL, options, "")
+
+  expect_identical(as.character(groupData$group), rep(c("A", "B"), c(30, 28)))
+  expect_equal(vapply(split(groupData$y, groupData$group), stats::var, numeric(1)), c(A = 4.2, B = 6.1))
+})
+
 test_that("Summarized input (3 groups): Bartlett only, F-test footnote shown", {
   options <- .mvOptions()
   options$inputType       <- "summarized"
