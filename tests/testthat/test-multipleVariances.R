@@ -201,8 +201,8 @@ test_that("Raincloud plot is created", {
 test_that("Summarized input (2 groups): F-test, Bartlett, descriptives and ratio match", {
   options <- .mvOptions()
   options$inputType       <- "summarized"
-  options$summarizedGroups <- list(list(groupName = "A", variance = 4.2, n = 30),
-                                   list(groupName = "B", variance = 6.1, n = 28))
+  options$summarizedGroups <- list(list(groupName = "1", variance = 4.2, n = 30),
+                                   list(groupName = "2", variance = 6.1, n = 28))
   options$fTest           <- TRUE
   options$bartlettTest    <- TRUE
   options$descriptives    <- TRUE
@@ -216,8 +216,8 @@ test_that("Summarized input (2 groups): F-test, Bartlett, descriptives and ratio
   jaspTools::expect_snapshot_table(results[["results"]][["outputTable"]], "summarized-input-2-groups-f-test-bartlett-descriptives-and-ratio-output")
 
   jaspTools::expect_equal_tables(results[["results"]][["descriptivesTable"]][["data"]], list(
-    "A", 2.66390881072003, 30, 2.04939015319192, 7.59016986477236, "", 4.2,
-    "B", 3.81298448150151, 28, 2.46981780704569, 11.3014255538401, "", 6.1
+    "1", 2.66390881072003, 30, 2.04939015319192, 7.59016986477236, "", 4.2,
+    "2", 3.81298448150151, 28, 2.46981780704569, 11.3014255538401, "", 6.1
   ))
 
   jaspTools::expect_snapshot_table(results[["results"]][["varianceRatioTable"]], "summarized-input-2-groups-f-test-bartlett-descriptives-and-ratio-variance-ratio")
