@@ -117,7 +117,11 @@ test_that("Fisher-z CI is identical to jaspRegression's implementation", {
 .oneCorrelationCis <- function(table) unlist(lapply(table, function(row) c(row$lowerCi, row$upperCi)))
 
 test_that("One Correlation bootstrap CI table results match", {
-  results <- runAnalysis("oneCorrelation", "debug.csv", .oneCorrelationBootstrapOptions())
+  # The reference was generated with the legacy sampler used by older jaspBase versions.
+  results <- withr::with_preserve_seed({
+    suppressWarnings(RNGkind(sample.kind = "Rounding"))
+    runAnalysis("oneCorrelation", "debug.csv", .oneCorrelationBootstrapOptions(), view = FALSE)
+  })
   snapshotTableNode <- results[["results"]][["outputTable"]]
   table   <- snapshotTableNode[["data"]]
   jaspTools::expect_snapshot_table(snapshotTableNode, "one-correlation-bootstrap-ci")
