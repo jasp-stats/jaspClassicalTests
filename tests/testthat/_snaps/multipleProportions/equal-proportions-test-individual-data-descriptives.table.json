@@ -1,0 +1,39 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "level": "f",
+      "observed": 24,
+      "size": 50
+    },
+    {
+      "level": "m",
+      "observed": 18,
+      "size": 50
+    }
+  ],
+  "footnotes": [],
+  "name": "descriptivesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "level",
+        "title": "facGender",
+        "type": "string"
+      },
+      {
+        "name": "observed",
+        "title": "Observed",
+        "type": "integer"
+      },
+      {
+        "name": "size",
+        "title": "Sample size",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptives"
+}

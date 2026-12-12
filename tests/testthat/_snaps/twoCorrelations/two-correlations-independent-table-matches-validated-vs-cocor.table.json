@@ -1,0 +1,91 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": 0.6554390061261008,
+      "lowerCi": 0.4612398667417068,
+      "n": 50,
+      "p": "",
+      "term": "Correlation (contcor1, contcor2): Group f",
+      "upperCi": 0.7897117507601642,
+      "z": ""
+    },
+    {
+      "est": 0.6619897839744366,
+      "lowerCi": 0.4703013694336251,
+      "n": 50,
+      "p": "",
+      "term": "Correlation (contcor1, contcor2): Group m",
+      "upperCi": 0.7940273636203016,
+      "z": ""
+    },
+    {
+      "est": -0.006550777848335798,
+      "lowerCi": -0.2413852475847385,
+      "n": "",
+      "p": 0.9552636347340938,
+      "term": "Difference",
+      "upperCi": 0.2274868648947375,
+      "z": -0.05609812862451608
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Fisher's (1925) z-test and Zou's (2007) confidence interval for the difference between two independent correlations."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "term",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "n",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "r",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCi",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCi",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Comparison of Two Correlations"
+}

@@ -1,0 +1,66 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "estimate": -0.29999999999999993,
+      "lower": -0.48593850969136837,
+      "measure": "Difference (p₁ − p₂)",
+      "upper": -0.1140614903086315
+    },
+    {
+      "estimate": 0.2857142857142857,
+      "lower": 0.12480547936782496,
+      "measure": "Odds ratio",
+      "upper": 0.6540790794980874
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "2 rows with missing values were removed."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group 1 = A; Group 2 = B."
+    }
+  ],
+  "name": "effectSizeTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "measure",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Effect Sizes"
+}

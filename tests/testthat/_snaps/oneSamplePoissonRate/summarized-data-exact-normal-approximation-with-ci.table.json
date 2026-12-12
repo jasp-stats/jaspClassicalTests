@@ -1,0 +1,90 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ciLower": 0.6200575108722217,
+      "ciUpper": 2.096158504817695,
+      "events": 12,
+      "method": "Exact",
+      "pValue": 0.5234445002985925,
+      "rate": 1.2,
+      "statistic": "",
+      "time": 10
+    },
+    {
+      "ciLower": 0.5210485595542971,
+      "ciUpper": 1.8789514404457028,
+      "events": 12,
+      "method": "Normal approx.",
+      "pValue": 0.5270892568655381,
+      "rate": 1.2,
+      "statistic": 0.6324555320336759,
+      "time": 10
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Alternative hypothesis: Rate ≠ 1."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string"
+      },
+      {
+        "name": "events",
+        "title": "Occurrences",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "time",
+        "title": "Interval",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rate",
+        "title": "Rate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "statistic",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pValue",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciLower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciUpper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "One-Sample Poisson Rate Test"
+}

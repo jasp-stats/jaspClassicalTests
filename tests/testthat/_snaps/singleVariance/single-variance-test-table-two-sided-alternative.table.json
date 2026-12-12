@@ -1,0 +1,87 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "chiSquare": 110.90369744440434,
+      "ciLower": 0.8635880709804271,
+      "ciUpper": 1.5117511513629713,
+      "df": 99,
+      "pValue": 0.3408307366655248,
+      "sdEst": 1.0584136091931624,
+      "varEst": 1.1202393681252965,
+      "varName": "contNormal"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence intervals are χ² intervals."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "For all tests, the alternative hypothesis is that the variance is not equal to 1."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "varName",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "varEst",
+        "title": "Variance",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sdEst",
+        "title": "Std. deviation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "chiSquare",
+        "title": "χ²",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pValue",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciLower",
+        "overTitle": "95% Confidence Interval<br>Variance",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciUpper",
+        "overTitle": "95% Confidence Interval<br>Variance",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Single Variance Test"
+}

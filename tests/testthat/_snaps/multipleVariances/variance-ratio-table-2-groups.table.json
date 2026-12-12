@@ -1,0 +1,60 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower": 0.378805571298527,
+      "ratio": 0.6675268348284809,
+      "upper": 1.1763081353018703,
+      "var": "contNormal"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence interval based on the F-test."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Variance ratio: Group f / Group m."
+    }
+  ],
+  "name": "varianceRatioTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ratio",
+        "title": "Variance Ratio",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Variance Ratio"
+}

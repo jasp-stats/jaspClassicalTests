@@ -1,0 +1,62 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df1": 29,
+      "df2": 27,
+      "p": 0.3261561397128392,
+      "stat": 0.6885245901639346,
+      "test": "F",
+      "var": ""
+    },
+    {
+      "df1": 1,
+      "df2": "",
+      "p": 0.32836709453345986,
+      "stat": 0.9553268309232676,
+      "test": "Bartlett's",
+      "var": ""
+    }
+  ],
+  "footnotes": [],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "Variable",
+        "type": "string"
+      },
+      {
+        "name": "test",
+        "title": "Test",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "stat",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "name": "df1",
+        "title": "df1",
+        "type": "integer"
+      },
+      {
+        "name": "df2",
+        "title": "df2",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Test for Equality of Variances"
+}

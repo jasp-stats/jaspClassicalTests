@@ -17,18 +17,15 @@ test_that("Equal-proportions test (individual data) matches", {
   options$descriptivesDisplay <- "counts"
   results <- jaspTools::runAnalysis("multipleProportions", "debug.csv", options)
 
-  main <- results[["results"]][["mainTable"]][["data"]]
-  jaspTools::expect_equal_tables(main, list(
-    1.47783251231527, 1, 0.224114004826017, 1.09754186429953
-  ))
+  snapshotTableNode <- results[["results"]][["mainTable"]]
+  main <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "equal-proportions-test-individual-data-main")
 
   # The CI is an interval for the proportion, so it is suppressed on the count scale:
   # level, observed, size only.
-  desc <- results[["results"]][["descriptivesTable"]][["data"]]
-  jaspTools::expect_equal_tables(desc, list(
-    "f", 24, 50,
-    "m", 18, 50
-  ))
+  snapshotTableNode <- results[["results"]][["descriptivesTable"]]
+  desc <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "equal-proportions-test-individual-data-descriptives")
 })
 
 test_that("Descriptives CI is shown on the proportion scale", {
@@ -40,11 +37,9 @@ test_that("Descriptives CI is shown on the proportion scale", {
   options$descriptivesDisplay <- "proportions"
   results <- jaspTools::runAnalysis("multipleProportions", "debug.csv", options)
 
-  desc <- results[["results"]][["descriptivesTable"]][["data"]]
-  jaspTools::expect_equal_tables(desc, list(
-    "f", 0.336605091603459, 0.48, 50, 0.625848054920906,
-    "m", 0.229157066820588, 0.36, 50, 0.508068647714399
-  ))
+  snapshotTableNode <- results[["results"]][["descriptivesTable"]]
+  desc <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "descriptives-ci-is-shown-on-the-proportion-scale")
 })
 
 test_that("Equal-proportions test (aggregated data) matches", {
@@ -57,15 +52,13 @@ test_that("Equal-proportions test (aggregated data) matches", {
   options$descriptivesDisplay  <- "proportions"
   results <- jaspTools::runAnalysis("multipleProportions", .mpAggData(), options)
 
-  main <- results[["results"]][["mainTable"]][["data"]]
-  jaspTools::expect_equal_tables(main, list(16.6666666666667, 2, 0.000240369495083197))
+  snapshotTableNode <- results[["results"]][["mainTable"]]
+  main <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "equal-proportions-test-aggregated-data-main")
 
-  desc <- results[["results"]][["descriptivesTable"]][["data"]]
-  jaspTools::expect_equal_tables(desc, list(
-    "A", 0.264078395094537, 0.4, 50, 0.54820597152082,
-    "B", 0.45179402847918,  0.6, 50, 0.735921604905463,
-    "C", 0.662816891616512, 0.8, 50, 0.899697762527429
-  ))
+  snapshotTableNode <- results[["results"]][["descriptivesTable"]]
+  desc <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "equal-proportions-test-aggregated-data-descriptives")
 })
 
 test_that("Trailing empty rows are dropped and reported", {
@@ -82,8 +75,9 @@ test_that("Trailing empty rows are dropped and reported", {
   expect_equal(results[["status"]], "complete")
 
   # Same numbers as the clean frame above.
-  main <- results[["results"]][["mainTable"]][["data"]]
-  jaspTools::expect_equal_tables(main, list(16.6666666666667, 2, 0.000240369495083197))
+  snapshotTableNode <- results[["results"]][["mainTable"]]
+  main <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "trailing-empty-rows-are-dropped-and-reported")
 
   notes <- vapply(results[["results"]][["mainTable"]][["footnotes"]], `[[`, character(1), "text")
   expect_true(any(grepl("1 row with missing values was removed", notes)))

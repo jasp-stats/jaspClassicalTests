@@ -1,0 +1,73 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ciLower": 1.033429184787036,
+      "ciUpper": 3.493597508029492,
+      "events": 12,
+      "method": "Exact",
+      "pValue": 0.31268213831171543,
+      "rate": 2,
+      "time": 6
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Alternative hypothesis: Rate ≠ 1.5."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string"
+      },
+      {
+        "name": "events",
+        "title": "Occurrences",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "time",
+        "title": "Interval",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rate",
+        "title": "Rate",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pValue",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciLower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciUpper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "One-Sample Poisson Rate Test"
+}

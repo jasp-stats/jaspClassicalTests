@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ciLower": 0.8395386132783313,
+      "ciUpper": 2.474021887148584,
+      "events": 15,
+      "groupName": "Group 1",
+      "rate": 1.5,
+      "time": 10
+    },
+    {
+      "ciLower": 0.3453832176748502,
+      "ciUpper": 1.5763189220193314,
+      "events": 8,
+      "groupName": "Group 2",
+      "rate": 0.8,
+      "time": 10
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence interval for λ based on the exact Poisson distribution."
+    }
+  ],
+  "name": "descriptivesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "groupName",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "events",
+        "title": "Occurrences",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "time",
+        "title": "Interval",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rate",
+        "title": "Rate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciLower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciUpper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}

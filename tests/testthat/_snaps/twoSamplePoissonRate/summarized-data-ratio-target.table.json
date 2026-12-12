@@ -1,0 +1,105 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ciLower": 0.7462489443095285,
+      "ciUpper": 5.106363135172566,
+      "effect": 1.875,
+      "method": "Exact",
+      "pValue": 0.2100396156311037,
+      "rate1": 1.5,
+      "rate2": 0.8,
+      "statistic": ""
+    },
+    {
+      "ciLower": 0.7462489443095285,
+      "ciUpper": 5.106363135172566,
+      "effect": 1.875,
+      "method": "Normal approximation",
+      "pValue": 0.1443997922130714,
+      "rate1": 1.5,
+      "rate2": 0.8,
+      "statistic": 1.4596008983995234
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence interval for the ratio based on the exact conditional Poisson method (matching the exact test)."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Group 1 = Group 1; Group 2 = Group 2."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "H₁: Rate₁/Rate₂ ≠ 1."
+    }
+  ],
+  "name": "outputTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rate1",
+        "title": "Rate₁",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rate2",
+        "title": "Rate₂",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "effect",
+        "title": "Ratio",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "statistic",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pValue",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciLower",
+        "overTitle": "95% CI on Ratio",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ciUpper",
+        "overTitle": "95% CI on Ratio",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Two-Sample Poisson Rate Test"
+}
