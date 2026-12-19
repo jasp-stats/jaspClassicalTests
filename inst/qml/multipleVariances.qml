@@ -59,6 +59,7 @@ Form
 
     ComponentsList
     {
+        id:              summarizedGroupsList
         name:            "summarizedGroups"
         title:           qsTr("Summarized data")
         enabled:         inputSummarized.checked
@@ -73,10 +74,13 @@ Form
         {
             TextField
             {
-                name:            "groupName"
-                label:           ""
-                placeholderText: qsTr("Group")
-                fieldWidth:      70
+                name:              "groupName"
+                isBound:           false
+                label:             ""
+                placeholderText:   qsTr("Group")
+                fieldWidth:        70
+                value:             rowValue
+                onEditingFinished: summarizedGroupsList.keyValueChanged(rowIndex, displayValue)
             }
 
             DoubleField

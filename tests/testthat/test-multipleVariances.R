@@ -248,6 +248,22 @@ test_that("Summarized input (3 groups): Bartlett only, F-test footnote shown", {
                         sapply(results[["results"]][["outputTable"]][["footnotes"]], `[[`, "text"))))
 })
 
+test_that("Summarized input preserves custom groupName labels through QML", {
+  options <- .mvOptions()
+  options$inputType <- "summarized"
+  options$summarizedGroups <- list(
+    list(groupName = "Low", variance = 4.2, n = 30),
+    list(groupName = "Medium", variance = 6.1, n = 28),
+    list(groupName = "High", variance = 5.0, n = 25)
+  )
+  options$bartlettTest <- TRUE
+  options$descriptives <- TRUE
+  results <- jaspTools::runAnalysis("multipleVariances", data.frame(dummy = rnorm(3)), options)
+
+  groups <- vapply(results[["results"]][["descriptivesTable"]][["data"]], `[[`, character(1), "group")
+  expect_identical(groups, c("Low", "Medium", "High"))
+})
+
 test_that("Two-group Bonett ELTR test handles min(n1, n2) <= 20 without returning false p = 0", {
   runBonett <- function(y1, y2) {
     k1 <- jaspClassicalTests:::.computeWinsorizedComponents(y1)
