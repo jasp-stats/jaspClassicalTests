@@ -247,3 +247,94 @@ test_that("Summarized input (3 groups): Bartlett only, F-test footnote shown", {
   expect_true(any(grepl("only available for 2 groups",
                         sapply(results[["results"]][["outputTable"]][["footnotes"]], `[[`, "text"))))
 })
+
+test_that("Summarized input preserves custom groupName labels through QML", {
+  options <- .mvOptions()
+  options$inputType <- "summarized"
+  options$summarizedGroups <- list(
+    list(groupName = "Low", variance = 4.2, n = 30),
+    list(groupName = "Medium", variance = 6.1, n = 28),
+    list(groupName = "High", variance = 5.0, n = 25)
+  )
+  options$bartlettTest <- TRUE
+  options$descriptives <- TRUE
+  results <- jaspTools::runAnalysis("multipleVariances", data.frame(dummy = rnorm(3)), options)
+
+  groups <- vapply(results[["results"]][["descriptivesTable"]][["data"]], `[[`, character(1), "group")
+  expect_identical(groups, c("Low", "Medium", "High"))
+})
+
+test_that("Two-group Bonett ELTR test handles min(n1, n2) <= 20 without returning false p = 0", {
+  runBonett <- function(y1, y2) {
+    k1 <- jaspClassicalTests:::.computeWinsorizedComponents(y1)
+    k2 <- jaspClassicalTests:::.computeWinsorizedComponents(y2)
+    jaspClassicalTests:::.computeBonettTestTwoGroups(
+      c(length(y1), length(y2)),
+      c(sd(y1), sd(y2)),
+      list(k1, k2),
+      "y"
+    )
+  }
+
+  # Previously uniroot(..., c(-20, 20)) hit cz <= 0 whenever min(n1, n2) <= 20,
+  # errored silently, and returned p = 0.000 even for non-significant ratios.
+  set.seed(42)
+  y1 <- rnorm(16, 0, 1.5)
+  y2 <- rnorm(30, 0, 1.0)
+  res <- runBonett(y1, y2)
+  resSwapped <- runBonett(y2, y1)
+
+  expect_null(res$error)
+  expect_gt(res$p.value, 0.1)
+  expect_equal(res$statistic, resSwapped$statistic, tolerance = 1e-12)
+  expect_equal(res$p.value, resSwapped$p.value, tolerance = 1e-12)
+
+  # Exact CI-inversion identity: at confidence level 1 - p, one CI bound equals 1.
+  ci <- jaspClassicalTests:::.computeBonettRatioCiMV(y1, y2, 1 - res$p.value)
+  expect_null(ci$error)
+  expect_equal(min(abs(ci$lower - 1), abs(ci$upper - 1)), 0, tolerance = 1e-8)
+
+  # End-to-end check through runAnalysis for n1 = 16, n2 = 30.
+  df <- data.frame(
+    y = c(y1, y2),
+    g = factor(rep(c("A", "B"), c(length(y1), length(y2))))
+  )
+  options <- .mvOptions()
+  options$dependent  <- "y"
+  options$factor     <- "g"
+  options$leveneTest <- FALSE
+  options$bonettTest <- TRUE
+  analysisRes <- jaspTools::runAnalysis("multipleVariances", df, options)
+  row <- analysisRes[["results"]][["outputTable"]][["data"]][[1]]
+  expect_equal(row$stat, res$statistic, tolerance = 1e-10)
+  expect_equal(row$p, res$p.value, tolerance = 1e-10)
+
+  # Equal variances (n1 < n2, n1 == n2, n1 > n2) give p = 1.
+  for (ns in list(c(16, 30), c(16, 16), c(30, 16), c(5, 30))) {
+    set.seed(1)
+    a <- scale(rnorm(ns[1]))[, 1]
+    b <- scale(rnorm(ns[2]))[, 1]
+    eqRes <- runBonett(a, b)
+    expect_null(eqRes$error)
+    expect_equal(eqRes$p.value, 1, tolerance = 1e-12)
+  }
+
+  # Very small n edge cases (n1 = 4, n2 = 5 and n1 = 5, n2 = 30) match CI inversion when p > 0.
+  for (ns in list(c(4, 5), c(5, 30))) {
+    set.seed(7)
+    a <- rnorm(ns[1], 0, 1.0)
+    b <- rnorm(ns[2], 0, 1.2)
+    smRes <- runBonett(a, b)
+    expect_null(smRes$error)
+    expect_true(is.finite(smRes$p.value) && smRes$p.value > 0 && smRes$p.value <= 1)
+    smCi <- jaspClassicalTests:::.computeBonettRatioCiMV(a, b, 1 - smRes$p.value)
+    if (is.null(smCi$error))
+      expect_equal(min(abs(smCi$lower - 1), abs(smCi$upper - 1)), 0, tolerance = 1e-8)
+  }
+
+  # Group with n1 < n2 where L(zm) > 0 genuinely has no root on (-Inf, n1) -> p = 0.
+  set.seed(148)
+  noRootRes <- runBonett(rnorm(4, 0, 1.5), rnorm(20, 0, 1.0))
+  expect_null(noRootRes$error)
+  expect_equal(noRootRes$p.value, 0)
+})

@@ -400,22 +400,76 @@ multipleVariancesInternal <- function(jaspResults, dataset, options, ...) {
   statistic <- Z^2
 
   # P-value via CI inversion using equalizer constant (Banga & Fox, 2013).
-  # L(z) = ln(c(z) * S1^2 / S2^2) - z * se, where c(z) = n1*(n2-z) / ((n1-z)*n2).
+  # L(z) = ln(c(z) * S1^2 / S2^2) - z * se, where c(z) = n1*(n2-z) / ((n1-z)*n2),
+  # is defined on the valid domain z < min(n1, n2) where c(z) > 0.
   # Find z_L such that L(z_L) = 0 and z_U such that U(z_U) = 0 (swap groups).
-  Lfunc <- function(z, nn1, nn2, ss1, ss2) {
-    cz <- nn1 * (nn2 - z) / ((nn1 - z) * nn2)
-    if (cz <= 0) return(NaN)
-    log(cz * ss1^2 / ss2^2) - z * se
+  Lfunc <- function(z, nn1, nn2, logRatio) {
+    logCz <- if (z <= 0) {
+      log1p(-z / nn2) - log1p(-z / nn1)
+    } else {
+      log((nn2 - z) / nn2) - log((nn1 - z) / nn1)
+    }
+    logCz + logRatio - z * se
   }
 
-  zL <- tryCatch(
-    uniroot(function(z) Lfunc(z, n1, n2, s1, s2), interval = c(-20, 20), tol = 1e-10)$root,
-    error = function(e) NA
-  )
-  zU <- tryCatch(
-    uniroot(function(z) Lfunc(z, n2, n1, s2, s1), interval = c(-20, 20), tol = 1e-10)$root,
-    error = function(e) NA
-  )
+  solveZ <- function(nn1, nn2, logRatio) {
+    if (!is.finite(logRatio))
+      return(NA_real_)
+    if (logRatio == 0)
+      return(0)
+    if (nn1 == nn2)
+      return(logRatio / se)
+
+    if (nn1 > nn2) {
+      # Strictly decreasing from +Inf to -Inf on (-Inf, nn2): unique root.
+      lo <- min(0, logRatio / se)
+      if (logRatio / se < nn2) {
+        hi <- max(0, logRatio / se)
+      } else {
+        gap <- (nn2 - lo) / 2
+        hi  <- nn2 - gap
+        while (hi < nn2 && Lfunc(hi, nn1, nn2, logRatio) > 0) {
+          gap <- gap / 2
+          hi  <- nn2 - gap
+        }
+        if (hi >= nn2)
+          return(nn2)
+      }
+      if (lo >= hi)
+        return(lo)
+      if (Lfunc(lo, nn1, nn2, logRatio) <= 0)
+        return(lo)
+      if (Lfunc(hi, nn1, nn2, logRatio) >= 0)
+        return(hi)
+      return(uniroot(Lfunc, interval = c(lo, hi), nn1 = nn1, nn2 = nn2,
+                     logRatio = logRatio, tol = 1e-12)$root)
+    }
+
+    # nn1 < nn2: strictly decreasing on (-Inf, zm], then increasing to +Inf on [zm, nn1),
+    # where zm < nn1 is the unique global minimum on (-Inf, nn1).
+    delta <- nn2 - nn1
+    gapM  <- 2 * delta / (se * (sqrt(delta^2 + 4 * delta / se) + delta))
+    zm    <- nn1 - gapM
+    Lzm   <- log(nn1 / nn2) + log(delta + gapM) - log(gapM) + logRatio - zm * se
+    if (is.na(Lzm) || Lzm > 0)
+      return(NA_real_)
+    if (Lzm == 0)
+      return(zm)
+
+    hi <- if (zm >= nn1) nn1 * (1 - .Machine$double.eps) else zm
+    if (zm >= nn1 && Lfunc(hi, nn1, nn2, logRatio) > 0)
+      return(nn1)
+    lo <- min(hi, (logRatio + log(nn1 / nn2)) / se)
+    if (lo >= hi)
+      return(hi)
+    if (Lfunc(lo, nn1, nn2, logRatio) <= 0)
+      return(lo)
+    uniroot(Lfunc, interval = c(lo, hi), nn1 = nn1, nn2 = nn2,
+            logRatio = logRatio, tol = 1e-12)$root
+  }
+
+  zL <- solveZ(n1, n2, logVarRatio)
+  zU <- solveZ(n2, n1, -logVarRatio)
 
   alphaL <- if (!is.na(zL)) pnorm(zL, lower.tail = FALSE) else 0
   alphaU <- if (!is.na(zU)) pnorm(zU, lower.tail = FALSE) else 0
